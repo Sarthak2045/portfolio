@@ -1,0 +1,6 @@
+/* All styles are embedded in App.js via the GlobalStyles component.
+   This file is intentionally minimal — add any overrides here if needed. */
+
+* {
+  box-sizing: border-box;
+}

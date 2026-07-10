@@ -146,14 +146,10 @@ const styles = `
   }
 
   .hero {
-    max-width: 1240px;
+    max-width: 900px;
     margin: 0 auto;
-    min-height: calc(100vh - 72px);
-    padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 4vw, 4rem) 3rem;
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: center;
+    min-height: auto;
+    padding: clamp(4rem, 8vw, 6rem) clamp(1.25rem, 4vw, 4rem) 4rem;
   }
   .eyebrow {
     display: inline-flex;
@@ -170,34 +166,21 @@ const styles = `
   }
   .hero h1 {
     margin: 1.3rem 0 1.1rem;
-    font-size: clamp(4rem, 10vw, 8.8rem);
-    line-height: 0.86;
+    font-size: clamp(3rem, 7vw, 5.4rem);
+    line-height: 0.98;
     letter-spacing: 0;
   }
-  .hero h1 span {
+  .hero-line-wrap { display: block; overflow: hidden; }
+  .hero-line-wrap span {
     display: block;
     font-family: var(--display);
     font-style: normal;
     font-weight: 700;
+    transform: translateY(110%);
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .hero h1 span.hero-sticker {
-    display: inline-block;
-    font-family: var(--sans);
-    font-style: normal;
-    font-weight: 800;
-    font-size: 0.86rem;
-    letter-spacing: 0;
-    line-height: 1.4;
-    color: var(--accent-strong);
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-strong);
-    border-radius: 3px;
-    padding: 0.4rem 0.85rem;
-    margin-top: 1rem;
-    transform: rotate(-3deg);
-    animation: stickerWiggle 5s ease-in-out infinite;
-  }
-  .eyebrow-icon { color: var(--accent-strong); }
+  .reveal.in .hero-line-wrap:nth-child(2) span { transition-delay: 0.1s; }
+  .reveal.in .hero-line-wrap span { transform: translateY(0); }
   .hero-copy {
     max-width: 680px;
     color: var(--ink-soft);
@@ -228,101 +211,6 @@ const styles = `
   .btn.dark { background: var(--ink); color: var(--paper); }
   .btn.subtle { background: rgba(255, 255, 255, 0.62); color: var(--ink-soft); }
 
-  .signal-board {
-    position: relative;
-    min-height: 530px;
-    padding: 1rem;
-  }
-  .signal-board::before,
-  .signal-board::after {
-    content: '';
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    border-color: var(--line-strong);
-    border-style: solid;
-  }
-  .signal-board::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
-  .signal-board::after { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
-  .signal-corner-tr, .signal-corner-bl {
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    border-color: var(--line-strong);
-    border-style: solid;
-  }
-  .signal-corner-tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
-  .signal-corner-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
-  .metric-card, .node-card {
-    position: absolute;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow);
-    border-radius: 3px;
-  }
-  .metric-card {
-    left: 8%;
-    top: 6%;
-    width: 190px;
-    padding: 1.15rem;
-    animation: floatOne 6s ease-in-out infinite;
-  }
-  .metric-card.alt {
-    right: 3%;
-    bottom: 10%;
-    left: auto;
-    top: auto;
-    animation-delay: -2s;
-  }
-  .metric-number { font-size: 2.2rem; font-weight: 700; line-height: 1; font-family: var(--mono); letter-spacing: -0.02em; color: var(--accent-strong); }
-  .metric-label { margin-top: 0.45rem; color: var(--muted); font-size: 0.78rem; line-height: 1.45; font-weight: 700; }
-  .node-card {
-    left: 50%;
-    top: 50%;
-    width: min(330px, 86%);
-    transform: translate(-50%, -50%);
-    padding: 1.35rem;
-  }
-  .node-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-  .node-title { font-size: 1rem; font-weight: 800; }
-  .node-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #111;
-    box-shadow: 0 0 0 8px rgba(13, 13, 13, 0.08);
-    animation: pulseDot 1.8s ease-in-out infinite;
-  }
-  .flow-mini { display: grid; gap: 0.62rem; }
-  .flow-mini-row {
-    display: grid;
-    grid-template-columns: 30px 1fr auto;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.72rem;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: rgba(244, 244, 243, 0.72);
-  }
-  .flow-mini-row svg { color: var(--ink); }
-  .flow-mini-row span { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
-  .flow-mini-row b { font-size: 0.8rem; }
-  .status-line {
-    margin-top: 1rem;
-    height: 7px;
-    background: var(--paper-soft);
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .status-line::after {
-    content: '';
-    display: block;
-    width: 45%;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--ink);
-    animation: scanLine 2.8s ease-in-out infinite;
-  }
 
   .section {
     max-width: 1240px;
@@ -346,7 +234,15 @@ const styles = `
     letter-spacing: 0;
   }
   .section-title em { font-family: var(--display); font-style: normal; font-weight: 700; color: var(--accent-strong); }
-  .section-line { grid-column: 1 / -1; height: 1px; background: var(--line); }
+  .section-line {
+    grid-column: 1 / -1;
+    height: 1px;
+    background: var(--line);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.in .section-line { transform: scaleX(1); }
 
   .about-grid {
     display: grid;
@@ -465,6 +361,16 @@ const styles = `
     transition: transform 0.3s ease;
   }
   .project-card:hover::before { transform: scaleX(1); }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(63, 91, 58, 0.08), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .project-card:hover::after { opacity: 1; }
   .project-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
   .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
   .project-icon {
@@ -481,23 +387,15 @@ const styles = `
   .live-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    border: 1px solid var(--accent-strong);
-    color: var(--accent-strong);
-    background: var(--accent-soft);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+    background: transparent;
     border-radius: 3px;
-    padding: 0.2rem 0.6rem 0.2rem 0.5rem;
+    padding: 0.2rem 0.5rem;
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-  }
-  .live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent-strong);
-    animation: pulseDot 1.6s ease-in-out infinite;
   }
   .stack { color: var(--muted); font-size: 0.8rem; font-weight: 800; line-height: 1.5; }
   .project-card ul { font-size: 0.9rem; }
@@ -633,6 +531,40 @@ const styles = `
   }
   .reveal.in { opacity: 1; transform: translateY(0); }
 
+  .reveal .projects-grid > *,
+  .reveal .skills-grid > *,
+  .reveal .timeline > *,
+  .reveal .list-panel > * {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in .projects-grid > *,
+  .reveal.in .skills-grid > *,
+  .reveal.in .timeline > *,
+  .reveal.in .list-panel > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal.in .projects-grid > *:nth-child(1) { transition-delay: 0.05s; }
+  .reveal.in .projects-grid > *:nth-child(2) { transition-delay: 0.15s; }
+  .reveal.in .projects-grid > *:nth-child(3) { transition-delay: 0.25s; }
+  .reveal.in .skills-grid > *:nth-child(1) { transition-delay: 0.05s; }
+  .reveal.in .skills-grid > *:nth-child(2) { transition-delay: 0.13s; }
+  .reveal.in .skills-grid > *:nth-child(3) { transition-delay: 0.21s; }
+  .reveal.in .skills-grid > *:nth-child(4) { transition-delay: 0.29s; }
+  .reveal.in .skills-grid > *:nth-child(5) { transition-delay: 0.37s; }
+  .reveal.in .skills-grid > *:nth-child(6) { transition-delay: 0.45s; }
+  .reveal.in .timeline > *:nth-child(1) { transition-delay: 0.05s; }
+  .reveal.in .timeline > *:nth-child(2) { transition-delay: 0.15s; }
+  .reveal.in .timeline > *:nth-child(3) { transition-delay: 0.25s; }
+  .reveal.in .timeline > *:nth-child(4) { transition-delay: 0.35s; }
+
+  .skill-heading svg { transition: transform 0.35s ease; }
+  .skill-group:hover .skill-heading svg { transform: rotate(-12deg) scale(1.12); }
+
+  .fact b { transition: color 0.3s ease; }
+
   @keyframes slowSpin { to { transform: rotate(360deg); } }
   @keyframes floatOne {
     0%, 100% { transform: translateY(0); }
@@ -654,31 +586,175 @@ const styles = `
   @keyframes flowLine {
     to { background-position: 0 24px; }
   }
-  @keyframes stickerWiggle {
-    0%, 100% { transform: rotate(-3deg); }
-    50% { transform: rotate(2deg); }
-  }
 
   @media (max-width: 980px) {
-    .hero, .about-grid, .workflow-panel, .contact-card { grid-template-columns: 1fr; }
-    .signal-board { min-height: 440px; }
+    .about-grid, .workflow-panel, .contact-card { grid-template-columns: 1fr; }
     .skills-grid, .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .contact-actions { justify-content: flex-start; }
   }
   @media (max-width: 740px) {
-    .nav { align-items: flex-start; }
     .nav-links { display: none; }
     .hero { padding-top: 3rem; }
-    .hero h1 { font-size: clamp(3.6rem, 17vw, 5.4rem); }
-    .signal-board { min-height: 380px; padding: 0; }
-    .metric-card { left: 0; top: 0; width: 158px; }
-    .metric-card.alt { right: 0; bottom: 0; }
-    .node-card { width: 88%; padding: 1rem; }
+    .hero h1 { font-size: clamp(3rem, 17vw, 4.2rem); }
     .quick-facts, .skills-grid, .projects-grid, .two-column { grid-template-columns: 1fr; }
     .fact, .fact:nth-child(even), .fact:nth-last-child(-n + 2) { border-right: 0; border-bottom: 1px solid var(--line); }
     .fact:last-child { border-bottom: 0; }
     .timeline-row { grid-template-columns: 1fr; gap: 0.85rem; }
     .list-item, .footer { flex-direction: column; }
+  }
+
+  .index-rail {
+    position: fixed;
+    left: clamp(0.75rem, 2vw, 1.75rem);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-left: 1px solid var(--line);
+    padding-left: 0.9rem;
+  }
+  .index-mark {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.42rem 0;
+    text-align: left;
+  }
+  .index-num {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--faint);
+    transition: color 0.25s;
+  }
+  .index-name {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: transparent;
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: max-width 0.3s ease, color 0.25s;
+  }
+  .index-mark:hover .index-name { color: var(--muted); max-width: 90px; }
+  .index-mark.is-active .index-num { color: var(--accent-strong); font-weight: 700; }
+  .index-mark.is-active .index-name { color: var(--accent-strong); max-width: 90px; }
+  @media (max-width: 1180px) {
+    .index-rail { display: none; }
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    background: var(--paper);
+    cursor: pointer;
+    padding: 0;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 16px;
+    height: 2px;
+    margin: 0 auto;
+    background: var(--ink);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .menu-toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu { display: none; }
+
+  @media (max-width: 740px) {
+    .menu-toggle { display: flex; }
+    .resume-chip { display: none; }
+    .mobile-menu {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0;
+      top: 64px;
+      background: var(--page);
+      z-index: 45;
+      padding: 1.5rem clamp(1.25rem, 6vw, 2rem);
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      overflow-y: auto;
+    }
+    .mobile-menu.is-open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .mobile-menu button {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      background: none;
+      text-align: left;
+      padding: 1.1rem 0;
+      font-family: var(--display);
+      font-size: 1.6rem;
+      color: var(--ink);
+      text-transform: capitalize;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .mobile-menu.is-open button { opacity: 1; transform: translateX(0); }
+    .mobile-menu-num { font-family: var(--mono); font-size: 0.8rem; color: var(--accent-strong); }
+    .mobile-menu-resume {
+      margin-top: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      align-self: flex-start;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      padding: 0.75rem 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+  }
+
+  .marquee {
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 0;
+    background: var(--paper-soft);
+  }
+  .marquee-track { display: flex; width: max-content; animation: marqueeScroll 26s linear infinite; }
+  .marquee-set { display: flex; flex-shrink: 0; }
+  .marquee-set span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 0 1.1rem;
+    white-space: nowrap;
+  }
+  .marquee-dot { color: var(--accent-strong); }
+  @keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
   }
 `;
 
@@ -701,6 +777,7 @@ const SectionHead = ({ number, title, accent }) => (
     <div className="section-line" />
   </div>
 );
+
 
 const Reveal = ({ children, delay = 0 }) => {
   const ref = useRef(null);
@@ -849,6 +926,31 @@ const flowSteps = [
 function App() {
   const [scrolled, setScrolled] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [active, setActive] = useState('about');
+  const [puneTime, setPuneTime] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const tick = () => {
+      setPuneTime(
+        new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+        }).format(new Date())
+      );
+    };
+    tick();
+    const id = setInterval(tick, 30000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -857,7 +959,35 @@ function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  useEffect(() => {
+    const ids = ['about', 'skills', 'experience', 'workflow', 'projects', 'education', 'community', 'contact'];
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => sections.forEach((s) => observer.unobserve(s));
+  }, []);
+
+  const go = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    setMenuOpen(false);
+  };
+
+  const magnetic = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width / 2) * 0.25;
+    const y = (e.clientY - rect.top - rect.height / 2) * 0.35;
+    e.currentTarget.style.transform = `translate(${x}px, ${y}px)`;
+  };
+  const resetMagnetic = (e) => {
+    e.currentTarget.style.transform = '';
+  };
 
   const copyEmail = async () => {
     await navigator.clipboard.writeText('sarthakthakur2045@gmail.com');
@@ -868,7 +998,7 @@ function App() {
   return (
     <div className="app-shell">
       <style>{styles}</style>
-
+      
       <nav className={`nav ${scrolled ? 'scrolled' : ''}`}>
         <a className="brand" href="#top" aria-label="Sarthak Thakur home">
           <span className="brand-mark">ST</span>
@@ -884,75 +1014,100 @@ function App() {
         <a className="resume-chip" href="/resume.pdf" download>
           <Download size={16} /> Resume
         </a>
+        <button
+          type="button"
+          className={`menu-toggle ${menuOpen ? 'is-open' : ''}`}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((v) => !v)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </nav>
+
+      <div className={`mobile-menu ${menuOpen ? 'is-open' : ''}`}>
+        {['about', 'skills', 'experience', 'workflow', 'projects', 'education', 'community', 'contact'].map(
+          (item, i) => (
+            <button
+              key={item}
+              type="button"
+              style={{ transitionDelay: menuOpen ? `${i * 0.04 + 0.05}s` : '0s' }}
+              onClick={() => go(item)}
+            >
+              <span className="mobile-menu-num">{String(i + 1).padStart(2, '0')}</span>
+              {item}
+            </button>
+          )
+        )}
+        <a className="mobile-menu-resume" href="/resume.pdf" download>
+          <Download size={16} /> Download resume
+        </a>
+      </div>
+
+      <div className="index-rail" aria-label="Section index">
+        {[
+          ['01', 'about'],
+          ['02', 'skills'],
+          ['03', 'experience'],
+          ['04', 'workflow'],
+          ['05', 'projects'],
+          ['06', 'education'],
+          ['07', 'community'],
+          ['08', 'contact'],
+        ].map(([num, id]) => (
+          <button
+            key={id}
+            type="button"
+            className={`index-mark ${active === id ? 'is-active' : ''}`}
+            onClick={() => go(id)}
+            aria-label={`Jump to ${id}`}
+          >
+            <span className="index-num">{num}</span>
+            <span className="index-name">{id}</span>
+          </button>
+        ))}
+      </div>
 
       <main id="top">
         <section className="hero">
           <Reveal>
-            <div className="eyebrow">
-              <Sparkles size={15} className="eyebrow-icon" /> AI/GenAI Engineer, Full Stack Developer, ML Engineer
-            </div>
+            <div className="eyebrow">AI / GenAI Engineer, Full Stack Developer</div>
             <h1>
-              Sarthak
-              <span>Thakur</span>
-              <span className="hero-sticker">currently shipping Docket ↗</span>
+              <span className="hero-line-wrap"><span>Sarthak</span></span>
+              <span className="hero-line-wrap"><span>Thakur</span></span>
             </h1>
             <p className="hero-copy">
-              I build <strong>agentic AI systems, RAG products, data pipelines, and full stack tools</strong> that turn messy
-              workflows into clear, shippable software &mdash; then keep them running for real users.
+              I build AI systems and web apps, mostly RAG pipelines, agentic tools, and product interfaces. I like
+              taking something messy and actually getting it to work for real users, not just in a demo.
             </p>
             <div className="hero-actions">
-              <button className="btn dark" type="button" onClick={() => go('projects')}>
-                View work <ArrowUpRight size={17} />
+              <button className="btn dark" type="button" onClick={() => go('projects')} onMouseMove={magnetic} onMouseLeave={resetMagnetic}>
+                See my work
               </button>
-              <button className="btn subtle" type="button" onClick={() => go('contact')}>
-                Contact me <Mail size={17} />
+              <button className="btn subtle" type="button" onClick={() => go('contact')} onMouseMove={magnetic} onMouseLeave={resetMagnetic}>
+                Get in touch
               </button>
-            </div>
-          </Reveal>
-
-          <Reveal delay={120}>
-            <div className="signal-board" aria-label="Animated AI workflow summary">
-              <div className="signal-corner-tr" />
-              <div className="signal-corner-bl" />
-              <div className="metric-card">
-                <div className="metric-number">500+</div>
-                <div className="metric-label">students reached through technical workshops</div>
-              </div>
-              <div className="node-card">
-                <div className="node-top">
-                  <div>
-                    <div className="node-title">Current working loop</div>
-                    <div className="metric-label">research, build, test, improve</div>
-                  </div>
-                  <span className="node-dot" />
-                </div>
-                <div className="flow-mini">
-                  <div className="flow-mini-row">
-                    <Workflow size={18} />
-                    <span>Product workflows</span>
-                    <b>QA</b>
-                  </div>
-                  <div className="flow-mini-row">
-                    <BrainCircuit size={18} />
-                    <span>Agentic AI systems</span>
-                    <b>RAG</b>
-                  </div>
-                  <div className="flow-mini-row">
-                    <Database size={18} />
-                    <span>Data pipelines</span>
-                    <b>ETL</b>
-                  </div>
-                </div>
-                <div className="status-line" />
-              </div>
-              <div className="metric-card alt">
-                <div className="metric-number">100+</div>
-                <div className="metric-label">vendor emails processed daily in production AI workflow</div>
-              </div>
             </div>
           </Reveal>
         </section>
+
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[...Array(2)].map((_, i) => (
+              <div className="marquee-set" key={i}>
+                {['LangChain', 'LangGraph', 'RAG', 'FastAPI', 'React', 'Node.js', 'AWS Bedrock', 'Python', 'Agentic AI', 'FAISS'].map(
+                  (word) => (
+                    <span key={word}>
+                      {word} <span className="marquee-dot">&middot;</span>
+                    </span>
+                  )
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
 
         <section id="about" className="section">
           <Reveal>
@@ -961,7 +1116,7 @@ function App() {
               <p className="lede">
                 I'm a BCA graduate from MIT-WPU focused on Applied AI Engineering, Agentic AI, RAG systems, data
                 analytics, and full stack development. My work spans product research at TheSHFTApp LLC, <em>Docket</em>
-                &mdash; a freelance AI kitchen management product I built that's live in production for real clients,
+                a freelance AI kitchen management product I built that's live in production for real clients,
                 local multi agent research systems, and developer community leadership through Google.
               </p>
               <div className="quick-facts">
@@ -975,7 +1130,7 @@ function App() {
                 </div>
                 <div className="fact">
                   <b>100+</b>
-                  <span>member AI club community co-founded at MIT-WPU</span>
+                  <span>member AI club community cofounded at MIT WPU</span>
                 </div>
                 <div className="fact">
                   <b>Pune</b>
@@ -1036,7 +1191,7 @@ function App() {
           </Reveal>
         </section>
 
-        <section className="section">
+        <section id="workflow" className="section">
           <Reveal>
             <SectionHead number="04" title="Working" accent="flow" />
             <div className="workflow-panel">
@@ -1073,12 +1228,20 @@ function App() {
               {projects.map((project) => {
                 const Icon = IconMap[project.icon];
                 return (
-                  <article className="project-card" key={project.title}>
+                  <article
+                    className="project-card"
+                    key={project.title}
+                    onMouseMove={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                      e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+                    }}
+                  >
                     <div className="project-top">
                       <div>
                         <div className="project-title-row">
                           <h3>{project.title}</h3>
-                          {project.live && <span className="live-badge"><span className="live-dot" /> Live</span>}
+                          {project.live && <span className="live-badge">Live</span>}
                         </div>
                         {project.subtitle && <p className="project-subtitle">{project.subtitle}</p>}
                         <p className="stack">{project.stack}</p>
@@ -1122,7 +1285,7 @@ function App() {
           </Reveal>
         </section>
 
-        <section className="section">
+        <section id="community" className="section">
           <Reveal>
             <SectionHead number="07" title="Community" accent="signals" />
             <div className="two-column">
@@ -1161,7 +1324,7 @@ function App() {
                 </p>
               </div>
               <div className="contact-actions">
-                <button className="btn dark" type="button" onClick={copyEmail}>
+                <button className="btn dark" type="button" onClick={copyEmail} onMouseMove={magnetic} onMouseLeave={resetMagnetic}>
                   {copied ? <Check size={17} /> : <Copy size={17} />}
                   {copied ? 'Copied' : 'Email'}
                 </button>
@@ -1183,7 +1346,7 @@ function App() {
       <footer className="footer">
         <span>Sarthak Thakur, AI/GenAI Engineer, Full Stack Developer</span>
         <span>
-          <MapPin size={14} style={{ verticalAlign: '-2px' }} /> Pune, Maharashtra, India
+          <MapPin size={14} style={{ verticalAlign: '-2px' }} /> Pune, Maharashtra, India &middot; {puneTime} local
         </span>
       </footer>
     </div>
